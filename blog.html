@@ -10,31 +10,7 @@
 </script>
 <!-- ----------------------------- -->
 <!-- ----------------------------- -->
-  <!-- Event snippet for جهة اتصال conversion page
-In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
-<script>
-function gtag_report_conversion(url) {
-  var done = false;
-  var go = function () {
-    if (done) { return; }
-    done = true;
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18659554926/w_uxCKWJ-tUdEO7syMFF',
-      'event_callback': go
-  });
-  setTimeout(go, 800);
-  return false;
-}
-function gtag_report_whatsapp_conversion() {
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18659554926/w_uxCKWJ-tUdEO7syMFF'
-  });
-}
-</script>
+  <!-- دوال تحويلات Google Ads (gtag_report_conversion و gtag_report_whatsapp_conversion) بقت في script.js -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نصائح ومقالات | السيراميك والرخام - مؤسسة خالد</title>

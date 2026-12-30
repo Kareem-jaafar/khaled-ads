@@ -2,6 +2,38 @@
    مؤسسة الإتقان للسيراميك والرخام - script.js
    ============================================= */
 
+/* =============================================
+   تحويلات Google Ads — جهة اتصال (هاتف + واتساب)
+   كانت الدالة مكرّرة في head كل صفحة، وبقت هنا مرة واحدة.
+   الروابط بتناديها من onclick: return gtag_report_conversion('tel:...')
+   الـ label في الثابت ده بس: عدّل السطر ده عند تغييره.
+   ============================================= */
+
+var ADS_CONVERSION_SEND_TO = 'AW-18659554926/w_uxCKWJ-tUdEO7syMFF';
+
+window.gtag_report_conversion = function (url) {
+  var done = false;
+  var go = function () {
+    if (done) { return; }
+    done = true;
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': ADS_CONVERSION_SEND_TO,
+      'event_callback': go
+  });
+  setTimeout(go, 800);
+  return false;
+};
+
+window.gtag_report_whatsapp_conversion = function () {
+  gtag('event', 'conversion', {
+      'send_to': ADS_CONVERSION_SEND_TO
+  });
+};
+
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ---- Active Nav Link ---- */
